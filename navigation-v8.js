@@ -3,28 +3,25 @@
 // Channel Nexus v0.8 — navigation and header refinement.
 const pnGroups={
 reseller:[
-['Explore',['Portfolio overview','Sales cockpit']],
 ['Commerce',['Marketplace','Catalog','Promotions','Solution builder']],
 ['Operations',['Orders','Quotes','Renewals','Action center','CRM']],
-['Growth',['Opportunities','Publish opportunity','Marketing','Partner directory','Joint business planning','Enablement']],
+['Growth',['Opportunities','Marketing','Partner directory','Joint business planning','Enablement']],
 ['Intelligent business',['Business hub','Revenue discovery','Business assistant','Communications','Financials & incentives','Automation']]],
 vendor:[
-['Explore',['Portfolio overview','Growth dashboard']],
-['Commerce',['My business','Catalog','Marketplace','Promotions','Solution builder']],
+['Commerce',['My business','Promotions','Solution builder']],
 ['Operations',['Orders','Quotes','Renewals','Action center']],
 ['Growth',['Opportunities','Publish opportunity','Marketing','Partner directory','Joint business planning','Enablement']],
 ['Intelligent business',['Business hub','Revenue discovery','Business assistant','Communications','Financials & incentives','Automation']]],
 internal:[
-['Explore',['Portfolio overview','Command center']],
 ['Commerce',['Catalog','Marketplace','Promotions','Solution builder']],
 ['Operations',['Orders','Quotes','Renewals','Action center']],
 ['Growth',['Opportunities','Publish opportunity','Marketing','Partner directory','Joint business planning','Enablement']],
 ['Intelligent business',['Business hub','Revenue discovery','Business assistant','Communications','Financials & incentives','Automation']]]};
-const pnAliases={'Product':'Catalog','Basket':'Quotes','Tracking':'Orders','Quote detail':'Quotes','Renewal detail':'Renewals','Opportunity room':'Opportunities','Overview':'Portfolio overview'};
+const pnAliases={'Product':'Catalog','Basket':'Quotes','Tracking':'Orders','Quote detail':'Quotes','Renewal detail':'Renewals','Opportunity room':'Opportunities','Overview':'Business Insights'};
 const pnNav=document.querySelector('#nav'),pnToggle=document.querySelector('#pnMenuToggle');
 let pnMobileOpen=false;
 function pnSetMenu(open){pnMobileOpen=open;pnNav.classList.toggle('pn-open',open);pnToggle.setAttribute('aria-expanded',String(open));pnToggle.setAttribute('aria-label',open?'Close navigation':'Open navigation')}
-function pnDrawNav(){const active=pnAliases[page]||page;pnNav.innerHTML=pnGroups[role].map(([name,items])=>{const selected=items.includes(active);return '<details class="pn-group'+(selected?' pn-active':'')+'"><summary><span>'+esc(name)+'</span><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><div class="pn-dropdown">'+items.map(p=>'<button type="button" data-go="'+esc(p)+'"'+(p===active?' class="active" aria-current="page"':'')+'>'+esc(p)+'</button>').join('')+'</div></details>'}).join('');pnSetMenu(false)}
+function pnDrawNav(){const active=pnAliases[page]||page;pnNav.innerHTML='<button type="button" data-go="Business Insights" class="pn-direct'+(active==='Business Insights'?' active':'')+'"'+(active==='Business Insights'?' aria-current="page"':'')+'>Business Insights</button>'+pnGroups[role].map(([name,items])=>{const selected=items.includes(active);return '<details class="pn-group'+(selected?' pn-active':'')+'"><summary><span>'+esc(name)+'</span><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><div class="pn-dropdown">'+items.map(p=>'<button type="button" data-go="'+esc(p)+'"'+(p===active?' class="active" aria-current="page"':'')+'>'+esc(p)+'</button>').join('')+'</div></details>'}).join('');pnSetMenu(false)}
 const pnStyle=document.createElement('style');pnStyle.textContent=`
 /* Header controls are in the main header, not squeezed into the navigation. */
 body .shell .top{display:grid;grid-template-columns:minmax(140px,auto) minmax(180px,1fr) auto 48px;gap:12px;align-items:center;padding:14px 24px}
